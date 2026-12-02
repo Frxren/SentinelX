@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <!-- Single place to retarget. -->
+    <SentinelTargetFramework>net10.0-windows</SentinelTargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Version>0.1.0</Version>
+    <Company>SENTINEL X</Company>
+    <Product>SENTINEL X</Product>
+    <Copyright>SENTINEL X project</Copyright>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- RID-specific build so the libyara.NET C++/CLI assembly and its native Ijwhost.dll land side by side in the output. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <!--
+    Optional: when the repository lives under a long path, intermediate files can exceed MAX_PATH (260).
+    Set the environment variable SENTINELX_BUILD_ROOT to a short folder (e.g. C:\b\sx) to build there instead.
+  -->
+  <PropertyGroup Condition="'$(SENTINELX_BUILD_ROOT)' != ''">
+    <BaseIntermediateOutputPath>$([MSBuild]::EnsureTrailingSlash('$(SENTINELX_BUILD_ROOT)'))obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$([MSBuild]::EnsureTrailingSlash('$(SENTINELX_BUILD_ROOT)'))bin\$(MSBuildProjectName)\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

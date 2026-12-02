@@ -1,0 +1,2 @@
+# Rule files are hashed in manifest.json; never rewrite their line endings.
+src/SentinelX.Scanning/Rules/** -text
